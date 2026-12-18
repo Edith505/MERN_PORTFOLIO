@@ -6,6 +6,7 @@ export type ProjectCategory =
   | 'Development'
 
 export type ProjectStatus =
+  | 'In Preparation'
   | 'In Progress'
   | 'Completed'
   | 'Archived'
@@ -23,7 +24,7 @@ export interface Project {
   description: string
   category: ProjectCategory
   technologies: string[]
-  date: string
+  date?: string
   status: ProjectStatus
   featured: boolean
 

@@ -2,17 +2,20 @@ import { useLanguage } from '../language'
 import { Link } from 'react-router'
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { getProjects } from '../services/projectService'
+import { getProjects, categoryName } from '../services/projectService'
 import styles from './Projects.module.css'
 
 function Projects() {
-  const projects = getProjects()
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
+  const projects = getProjects(lang)
   const track = useRef<HTMLDivElement>(null)
   const [category, setCategory] = useState('All')
   const [query, setQuery] = useState('')
   const source = projects
-  const categories = ['All', ...new Set(source.map((item) => item.category))]
+  const categories: ('All' | (typeof projects)[number]['category'])[] = [
+    'All',
+    ...new Set(source.map((item) => item.category)),
+  ]
   const matches = (item: {
     category: string
     title: string
@@ -57,6 +60,14 @@ function Projects() {
       <h2 className={styles.title} id="projects-title">
         {t('Projets', 'Projects')}
       </h2>
+      {projects.some((p) => p.status === 'In Preparation') && (
+        <p className={styles.introduction}>
+          {t(
+            'Voici les projets que je prépare. Les images illustrent les sujets abordés.',
+            'These are the projects I’m planning. The images illustrate each topic.',
+          )}
+        </p>
+      )}
       <div className={styles.toolbar}>
         <div
           className={styles.filters}
@@ -73,7 +84,7 @@ function Projects() {
                 resetPosition()
               }}
             >
-              {item === 'All' ? t('Tous', 'All') : item}
+              {item === 'All' ? t('Tous', 'All') : categoryName(item, lang)}
             </button>
           ))}
         </div>
@@ -145,15 +156,21 @@ function Projects() {
                   decoding="async"
                 />
               ) : (
-                <span className={styles.visualLabel}>{project.category}</span>
+                <span className={styles.visualLabel}>
+                  {categoryName(project.category, lang)}
+                </span>
               )}
               <span className={styles.badge} data-category={project.category}>
-                {project.category}
+                {categoryName(project.category, lang)}
               </span>
             </div>
 
             <div className={styles.body}>
-              <p className={styles.category}>{project.category}</p>
+              <p className={styles.category}>
+                {project.status === 'In Preparation'
+                  ? t('En préparation', 'In preparation')
+                  : categoryName(project.category, lang)}
+              </p>
 
               <h3>{project.title}</h3>
 

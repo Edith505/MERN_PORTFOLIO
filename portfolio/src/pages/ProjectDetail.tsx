@@ -1,14 +1,20 @@
+import { useEffect } from 'react'
 import NotFound from './NotFound'
 import { useLanguage } from '../language'
 import { useParams } from 'react-router'
-import { getProjectBySlug } from '../services/projectService'
+import { categoryName, getProjectBySlug } from '../services/projectService'
 import styles from './ProjectDetail.module.css'
 
 function ProjectDetail() {
   const { slug } = useParams()
-  const project = slug ? getProjectBySlug(slug) : undefined
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
+  const project = slug ? getProjectBySlug(slug, lang) : undefined
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [slug])
   if (!project) return <NotFound />
+  const preview = project.status === 'In Preparation'
   const textSections = [
     { title: t('Architecture', 'Architecture'), content: project.architecture },
     {
@@ -39,10 +45,22 @@ function ProjectDetail() {
 
       <header className={styles.header}>
         <p>
-          {project.category} · {project.status}
+          {categoryName(project.category, lang)} ·{' '}
+          {preview
+            ? t('En préparation', 'In preparation')
+            : t('Terminé', 'Completed')}
         </p>
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
+        {project.image && (
+          <img
+            className={styles.preview}
+            src={project.image.src}
+            alt={project.image.alt}
+            width={960}
+            height={600}
+          />
+        )}
       </header>
 
       <section className={styles.section}>
@@ -50,14 +68,25 @@ function ProjectDetail() {
         <p>{project.description}</p>
       </section>
 
-      <section className={styles.section}>
-        <h2>Technologies</h2>
-        <ul>
-          {project.technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
-      </section>
+      {preview ? (
+        <details className={styles.disclosure}>
+          <summary>{t('Technologies prévues', 'Planned technologies')}</summary>
+          <ul>
+            {project.technologies.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <section className={styles.section}>
+          <h2>Technologies</h2>
+          <ul>
+            {project.technologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {textSections.map(({ title, content }) =>
         content ? (

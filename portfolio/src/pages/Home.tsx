@@ -1,3 +1,4 @@
+import {useLayoutEffect} from 'react'
 import { useScrollReveal } from '../components/useScrollReveal'
 import Hero from '../sections/Hero'
 import About from '../sections/About'
@@ -8,6 +9,12 @@ import Contact from '../sections/Contact'
 
 function Home() {
   useScrollReveal()
+  useLayoutEffect(() => {
+    // A direct link can reach the page before React has mounted the section.
+    if (window.location.hash === '#projects') {
+      document.getElementById('projects')?.scrollIntoView({behavior:'instant'})
+    }
+  }, [])
   return (
     <>
       <Hero />

@@ -34,7 +34,7 @@ try {
     await page.locator('#home img').evaluate((i) => i.decode())
     assert.equal(
       await page.locator('a[href$="#projects"],#projects').count(),
-      0,
+      2,
     )
     assert(
       await page.evaluate(() =>
@@ -66,6 +66,53 @@ try {
           ),
       )
   }
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 850 })
+    if (width === 375)
+      await page.getByRole('button', { name: 'Menu', exact: true }).click()
+    await page.locator('nav a[href="/#projects"]').click()
+    await page.waitForURL('**/#projects')
+    const cards = page.locator('#projects article')
+    assert.equal(await cards.count(), 5)
+    await page
+      .locator('#projects button[aria-label="Projets suivants"]')
+      .click()
+    await page.waitForFunction(
+      () => document.getElementById('project-list').scrollLeft > 0,
+    )
+    await page
+      .getByRole('button', { name: 'Infonuagique', exact: true })
+      .click()
+    assert.equal(await cards.count(), 2)
+    await page.getByRole('searchbox').fill('IAM')
+    assert.equal(await cards.count(), 1)
+    assert.match(await cards.innerText(), /AWS/)
+    await page.getByRole('button', { name: 'Effacer', exact: true }).click()
+    const ids = ['networking', 'azure', 'devops', 'aws', 'development']
+    for (const [index, id] of ids.entries()) {
+      const card = cards.nth(index)
+      await card.scrollIntoViewIfNeeded()
+      await card.locator('img').evaluate((img) => img.decode())
+      const title = await card.locator('h3').innerText()
+      await card.locator('a').click()
+      await page.waitForURL('**/projects/' + id + '-placeholder')
+      assert.equal(await page.locator('h1').innerText(), title)
+      assert.match(
+        await page.locator('article header').innerText(),
+        /En préparation/,
+      )
+      await page.locator('details summary').click()
+      assert.equal(await page.locator('details li').count(), 4)
+      await page.getByText('Retour aux projets').click()
+      await page.locator('#projects').waitFor()
+      await page.waitForFunction(
+        () =>
+          document.getElementById('projects').getBoundingClientRect().top <
+          innerHeight,
+      )
+    }
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.getByRole('button', { name: 'Sécurité', exact: true }).click()
   assert.equal(await page.locator('#skills article').count(), 1)
   await page.getByRole('button', { name: 'Toutes' }).click()
@@ -81,6 +128,15 @@ try {
   await page.reload()
   await page.locator('html[lang=en-CA]').waitFor({ state: 'attached' })
   assert.match(await page.title(), /Networking/)
+  assert.equal(await page.locator('#projects article').count(), 5)
+  await page
+    .getByRole('link', { name: 'View project · Cisco Enterprise Network' })
+    .click()
+  await page.reload()
+  await page
+    .getByRole('heading', { name: 'Cisco Enterprise Network' })
+    .waitFor()
+  await page.getByText('Back to projects').click()
   await page.locator('#name').fill('Test')
   await page.locator('#email').fill('invalid')
   assert.equal(
@@ -118,7 +174,7 @@ try {
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   await page.getByRole('button', { name: 'Passer au français' }).click()
   assert.equal(await page.locator('html').getAttribute('lang'), 'fr-CA')
-  for (const route of ['/projects/networking-placeholder', '/inconnu']) {
+  for (const route of ['/projects/unknown-project', '/inconnu']) {
     await page.goto(origin + route)
     await page.getByText('Page introuvable').waitFor()
   }

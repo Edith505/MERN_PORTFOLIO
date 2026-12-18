@@ -52,3 +52,5 @@
 .disclosure summary { cursor: pointer; padding-block: .75rem; min-height: 44px; font-weight: 600; font-size: 1.125rem; }
 .disclosure[open] summary { color: var(--color-primary); }
 .disclosure ul { padding-left: 1.5rem; }
+
+.preview { width:100%; height:auto; max-height:22rem; object-fit:cover; border-radius:var(--radius-card); }
