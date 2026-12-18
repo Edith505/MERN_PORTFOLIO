@@ -90,17 +90,7 @@ function Navbar() {
           aria-label={t('M Eddy, accueil', 'M Eddy, home')}
           onClick={closeMenu}
         >
-          <svg
-            className={styles.monogram}
-            viewBox="0 0 32 36"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path
-              d="M0 33 4 3h7l5.5 14L25 3h7l-4 30h-7l2.2-16-8 12-5.7-12L7 33Z"
-              fill="currentColor"
-            />
-          </svg>
+          <img className={styles.monogram} src="/favicon.svg?v=m1" width="34" height="34" alt="" />
           <span>Eddy</span>
         </a>
         <button
