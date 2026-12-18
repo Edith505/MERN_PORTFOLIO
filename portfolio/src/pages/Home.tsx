@@ -11,8 +11,9 @@ function Home() {
   useScrollReveal()
   useLayoutEffect(() => {
     // A direct link can reach the page before React has mounted the section.
-    if (window.location.hash === '#projects') {
-      document.getElementById('projects')?.scrollIntoView({behavior:'instant'})
+    const id = window.location.hash.slice(1)
+    if (id) {
+      document.getElementById(id)?.scrollIntoView({behavior:'instant'})
     }
   }, [])
   return (

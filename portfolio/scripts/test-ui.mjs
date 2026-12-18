@@ -11,10 +11,12 @@ try {
     if (m.type() === 'error') errors.push(m.text())
   })
   const origin = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4186'
+  const requests = []
+  page.on('request', request => requests.push(request))
   await page.goto(origin)
   page.setDefaultTimeout(4500)
   await page.locator('#home').waitFor()
-  const monogram = page.locator('nav a[href="/#home"] img')
+  const monogram = page.locator('header nav a[href="/#home"] img')
   await monogram.evaluate((image) => image.decode())
   assert.equal(
     await monogram.getAttribute('src'),
@@ -43,7 +45,7 @@ try {
     )
     await page.locator('#home img').evaluate((i) => i.decode())
     assert.equal(
-      await page.locator('a[href$="#projects"],#projects').count(),
+      await page.locator('header a[href$="#projects"],#projects').count(),
       2,
     )
     assert(
@@ -60,12 +62,12 @@ try {
       await page.keyboard.press('Escape')
       assert(await menu.evaluate((el) => el === document.activeElement))
       await menu.click()
-      await page.locator('nav a[href="/#experience"]').click()
+      await page.locator('header nav a[href="/#experience"]').click()
       assert.equal(await menu.getAttribute('aria-expanded'), 'false')
     } else
       assert(
         await page
-          .locator('nav ul')
+          .locator('header nav ul')
           .evaluate(
             (el) =>
               Math.abs(
@@ -80,7 +82,7 @@ try {
     await page.setViewportSize({ width, height: 850 })
     if (width === 375)
       await page.getByRole('button', { name: 'Menu', exact: true }).click()
-    await page.locator('nav a[href="/#projects"]').click()
+    await page.locator('header nav a[href="/#projects"]').click()
     await page.waitForURL('**/#projects')
     const cards = page.locator('#projects article')
     assert.equal(await cards.count(), 5)
@@ -148,7 +150,7 @@ try {
     .waitFor()
   await page.getByRole('link', { name: 'M Eddy, home' }).press('Enter')
   await page.locator('#home').waitFor()
-  await page.locator('nav a[href="/#projects"]').click()
+  await page.locator('header nav a[href="/#projects"]').click()
   await page.waitForURL('**/#projects')
   await page.locator('#name').fill('Test')
   await page.locator('#email').fill('invalid')
@@ -160,7 +162,7 @@ try {
   await page.locator('#message').fill('Test & Québec')
   await page.locator('[type=submit]').click()
   assert.match(
-    decodeURIComponent(await page.locator('form a').getAttribute('href')),
+    decodeURIComponent(await page.locator('form a[href^="mailto:"]').getAttribute('href')),
     /Test & Québec/,
   )
   await page.evaluate(() =>
@@ -187,6 +189,40 @@ try {
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   await page.getByRole('button', { name: 'Passer au français' }).click()
   assert.equal(await page.locator('html').getAttribute('lang'), 'fr-CA')
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 850 })
+    for (const path of ['privacy', 'legal', 'accessibility']) {
+      await page.locator('footer a[href="/' + path + '"]').press('Enter')
+      await page.waitForURL(origin + '/' + path)
+      assert.equal((await page.reload()).status(), 200)
+      for (const locale of ['fr', 'en']) {
+        await page.locator('html[lang="' + locale + '-CA"]').waitFor({ state: 'attached' })
+        const title = await page.locator('h1').innerText()
+        assert.equal(await page.title(), title + ' | M Eddy')
+        assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), await page.title())
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        if (width === 320) await page.locator('header button[aria-controls]').click()
+        await page.locator('header button[lang]').click()
+        if (width === 320) await page.keyboard.press('Escape')
+      }
+      await page.locator('footer a[href="#root"]').press('Enter')
+      await page.waitForFunction(() => window.scrollY === 0)
+    }
+    for (const id of ['home','about','skills','experience','projects','contact']) {
+      await page.goto(origin + '/legal')
+      await page.locator('footer nav a[href="/#' + id + '"]').press('Enter')
+      await page.waitForURL('**/#' + id)
+      await page.waitForFunction(target => {
+        const box = document.getElementById(target)?.getBoundingClientRect()
+        return box && box.top >= 0 && box.top < innerHeight
+      }, id)
+    }
+  }
+  assert.equal((await page.request.get(origin + '/licenses.txt')).status(), 200)
+  assert.deepEqual(await page.context().cookies(), [])
+  assert.deepEqual(await page.evaluate(() => Object.entries(localStorage)), [['language', 'fr']])
+  assert.equal(await page.evaluate(() => sessionStorage.length), 0)
+  assert(requests.every(req => new URL(req.url()).origin === origin && req.method() === 'GET'))
   for (const route of ['/projects/unknown-project', '/inconnu']) {
     await page.goto(origin + route)
     await page.getByText('Page introuvable').waitFor()
