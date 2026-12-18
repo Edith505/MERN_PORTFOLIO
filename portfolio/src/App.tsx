@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react'
+import { LanguageContext, preferredLanguage } from './language'
 import { Route, Routes } from 'react-router'
 import Navbar from './components/Navbar'
 import Home from './pages/Home'
@@ -7,8 +9,19 @@ import styles from './App.module.css'
 import Footer from './components/Footer'
 
 function App() {
+  const [lang, setLang] = useState(preferredLanguage)
+  useEffect(() => {
+    document.documentElement.lang = lang + '-CA'
+    try {
+      localStorage.setItem('language', lang)
+    } catch {
+      /* Session only */
+    }
+  }, [lang])
   return (
-    <>
+    <LanguageContext.Provider
+      value={{ lang, toggle: () => setLang(lang === 'fr' ? 'en' : 'fr') }}
+    >
       <Navbar />
 
       <main id="main" className={styles.page} tabIndex={-1}>
@@ -19,7 +32,7 @@ function App() {
         </Routes>
       </main>
       <Footer />
-    </>
+    </LanguageContext.Provider>
   )
 }
 

@@ -19,7 +19,7 @@ export function useScrollReveal() {
         animation.onfinish = () => animations.delete(animation)
       })
     }, { threshold: 0.08 })
-    document.querySelectorAll('main section:not(#home) > h2, main section:not(#home) > p, main section:not(#home) article').forEach((element) => observer.observe(element))
+    document.querySelectorAll('main section:not(#home) > h2, main section:not(#home) > p, main section:not(#home) article, [data-reveal]').forEach((element) => observer.observe(element))
     const stop = () => {
       if (!motion.matches) return
       observer.disconnect()

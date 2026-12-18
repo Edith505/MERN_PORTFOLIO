@@ -13,8 +13,8 @@ function Home() {
       <Hero />
       <About />
       <Skills />
-      <Projects />
       <Qualifications />
+      <Projects />
       <Contact />
     </>
   )

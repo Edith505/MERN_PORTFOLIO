@@ -1,149 +1,119 @@
-import {
-  certifications,
-  continuousLearning,
-  education,
-  experiences,
-} from '../data/qualifications'
-import { Award, BookOpen, ExternalLink } from 'lucide-react'
+import { jobs, studies, credentials, courses } from '../data/resume'
+import { useLanguage } from '../language'
+import { BookOpen, GraduationCap, Plus } from 'lucide-react'
 import styles from './Qualifications.module.css'
-
-function credentialUrl(value?: string): string | undefined {
-  if (!value) return undefined
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' ? url.href : undefined
-  } catch {
-    return undefined
-  }
-}
-
-function learningDate(value: string) {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  return `${months[Number(value.slice(5, 7)) - 1]} ${value.slice(0, 4)}`
-}
-
-function Qualifications() {
+export default function Qualifications() {
+  const { lang, t } = useLanguage()
+  const period = (value: string) =>
+    value.endsWith('–') ? value + t(' aujourd’hui', ' present') : value
   return (
     <>
       <section
+        id="experience"
+        className={styles.section}
+        aria-labelledby="experience-title"
+      >
+        <p className={styles.eyebrow}>
+          {t('Parcours professionnel', 'Work history')}
+        </p>
+        <h2 id="experience-title" className={styles.title}>
+          {t('Expérience', 'Experience')}
+          <span>.</span>
+        </h2>
+        <div className={styles.columns}>
+          {[
+            t('Informatique', 'IT experience'),
+            t('Service à la clientèle', 'Customer service'),
+          ].map((title, i) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ol className={styles.timeline}>
+                {jobs.slice(i * 2, i * 2 + 2).map((job) => (
+                  <li key={job.org} data-reveal className={styles.entry}>
+                    <details>
+                      <summary>
+                        <span className={styles.period}>
+                          {period(job.period)}
+                        </span>
+                        <strong>{job[lang]}</strong>
+                        <span>{job.org}</span>
+                        <Plus aria-hidden size={18} />
+                      </summary>
+                      <p>
+                        {job.summary[lang]} {job.detail[lang]}
+                      </p>
+                    </details>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <p className={styles.volunteer}>
+          {t('Bénévolat', 'Volunteering')} · La Bouchée généreuse, Québec · 2025
+        </p>
+      </section>
+      <section
         id="education"
         className={styles.section}
-        aria-labelledby="journey-title"
+        aria-labelledby="education-title"
       >
-        <p className={styles.eyebrow}>Education & experience</p>
-
-        <h2 id="journey-title" className={styles.title}>
-          My Journey<span>.</span>
+        <h2 id="education-title" className={styles.title}>
+          {t('Formation', 'Education')}
+          <span>.</span>
         </h2>
-
-        <div className={styles.columns}>
-          <div>
-            <h3 className={styles.columnTitle}>Education</h3>
-
-            <ol className={styles.timeline}>
-              {education.map((item) => (
-                <li key={item.id} className={styles.entry}>
-                  <p className={styles.period}>{item.period}</p>
-                  <h4>{item.title}</h4>
-
-                  <p className={styles.institution}>
-                    {item.institution}
-                  </p>
-
-                  <p className={styles.description}>
-                    {item.location}
-                  </p>
-
-                  <span className={styles.status}>
-                    {item.status}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div>
-            <h3 className={styles.columnTitle}>
-              Relevant experience
-            </h3>
-
-            <ol className={styles.timeline}>
-              {experiences.map((item) => (
-                <li key={item.id} className={styles.entry}>
-                  <p className={styles.period}>{item.period}</p>
-                  <h4>{item.title}</h4>
-
-                  <p className={styles.description}>
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className={styles.grid}>
+          {studies.map((item) => (
+            <article key={item.org}>
+              <GraduationCap aria-hidden />
+              <p>
+                {period(item.period)} ·{' '}
+                {item.period.endsWith('–')
+                  ? t('En cours', 'In progress')
+                  : t('Diplôme obtenu', 'Completed')}
+              </p>
+              <h3>{item[lang]}</h3>
+              <p>{item.org}</p>
+            </article>
+          ))}
         </div>
       </section>
-
       <section
         id="certifications"
         className={styles.section}
-        aria-labelledby="certifications-title"
+        aria-labelledby="learning-title"
       >
-        <p className={styles.eyebrow}>Professional development</p>
-
-        <h2 id="certifications-title" className={styles.title}>
-          Certifications<span>.</span>
+        {credentials.length > 0 && (
+          <>
+            <h2>
+              {t(
+                'Certifications professionnelles',
+                'Professional certifications',
+              )}
+            </h2>
+            {credentials.map((item) => (
+              <p key={item.en}>
+                {item[lang]} · {item.org} · {item.period}
+              </p>
+            ))}
+          </>
+        )}
+        <h2 className={styles.title} id="learning-title">
+          {t('Formation continue', 'Continuous learning')}
+          <span>.</span>
         </h2>
-
-        <div className={styles.professionalGroup}>
-          <h3 className={styles.groupTitle}><Award size={24} aria-hidden="true" /> Professional Certifications</h3>
-          {certifications.length === 0 ? (
-            <div className={styles.professionalEmpty}>
-              <Award size={32} aria-hidden="true" />
-              <div>
-                <h4>Credentials, clearly documented.</h4>
-                <p>Professional certification details and verified progress will be added once confirmed.</p>
-              </div>
-            </div>
-          ) : (
-            <ul className={styles.certifications}>
-              {certifications.map((item) => {
-                const url = credentialUrl(item.verificationUrl)
-                return (
-                  <li key={item.id} className={styles.certification}>
-                    <Award size={28} className={styles.awardIcon} aria-hidden="true" />
-                    <h4>{item.title}</h4>
-                    <p className={styles.description}>{item.issuer}</p>
-                    {item.date && <p className={styles.description}>{item.date}</p>}
-                    <span className={styles.status}>{item.status}</span>
-                    {item.credentialId && <p className={styles.description}>Credential ID: {item.credentialId}</p>}
-                    {url && <a className={styles.credentialLink} href={url} aria-label={`View credential: ${item.title}`}>View Credential <ExternalLink size={15} aria-hidden="true" /></a>}
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </div>
-
-        <div className={styles.learningGroup}>
-          <h3 className={styles.groupTitle}><BookOpen size={20} aria-hidden="true" /> Continuous Learning</h3>
-          <p className={styles.learningIntro}>Selected course completion certificates from LinkedIn Learning.</p>
-          <ul className={styles.learningGrid}>
-            {continuousLearning.map((item) => {
-              const url = credentialUrl(item.verificationUrl)
-              return (
-                <li key={item.id} className={styles.learningCard}>
-                  <p className={styles.learningIssuer}>{item.issuer}</p>
-                  <h4>{item.title}</h4>
-                  <time dateTime={item.date}>{learningDate(item.date)}</time>
-                  {url && <a className={styles.credentialLink} href={url} aria-label={`View credential: ${item.title}`}>View Credential <ExternalLink size={15} aria-hidden="true" /></a>}
-                </li>
-              )
-            })}
-          </ul>
+        <div className={styles.grid}>
+          {courses.map((item) => (
+            <article key={item.en}>
+              <BookOpen aria-hidden />
+              <p>
+                {item.org} · <time dateTime={item.period}>{item.period}</time>
+              </p>
+              <h3>{item[lang]}</h3>
+            </article>
+          ))}
         </div>
       </section>
     </>
   )
 }
-
-export default Qualifications

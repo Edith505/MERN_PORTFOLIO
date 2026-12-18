@@ -1,72 +1,52 @@
+import NotFound from './NotFound'
+import { useLanguage } from '../language'
 import { useParams } from 'react-router'
 import { getProjectBySlug } from '../services/projectService'
-import { projectPlaceholders } from '../data/projects'
 import styles from './ProjectDetail.module.css'
 
 function ProjectDetail() {
   const { slug } = useParams()
   const project = slug ? getProjectBySlug(slug) : undefined
-  const preparation = projectPlaceholders.find((item) => item.id === slug)
-
-  if (!project && preparation) {
-    return (
-      <article className={styles.page}>
-        <a href="/#projects">Back to projects</a>
-        <header className={styles.header}>
-          <p>{preparation.category} · In preparation</p>
-          <h1>{preparation.title}</h1>
-          <p>{preparation.summary}</p>
-          <img src={preparation.image.src} alt={preparation.image.alt} width={960} height={600} />
-        </header>
-        <section className={styles.section}>
-          <h2>Documentation in preparation</h2>
-          <p>This is a preview of a planned project. The image is illustrative. Architecture, implementation and results will be published once documented.</p>
-          <details className={styles.disclosure}>
-            <summary>Explore planned technologies</summary>
-            <ul>{preparation.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-          </details>
-        </section>
-      </article>
-    )
-  }
-
-  if (!project) {
-    return (
-      <section className={styles.page}>
-        <h1>Project not found</h1>
-        <p>This project is not available.</p>
-        <a href="/#projects">Back to projects</a>
-      </section>
-    )
-  }
-
+  const { t } = useLanguage()
+  if (!project) return <NotFound />
   const textSections = [
-    { title: 'Architecture', content: project.architecture },
-    { title: 'Implementation', content: project.implementation },
-    { title: 'Security', content: project.security },
-    { title: 'Testing', content: project.testing },
+    { title: t('Architecture', 'Architecture'), content: project.architecture },
+    {
+      title: t('Mise en œuvre', 'Implementation'),
+      content: project.implementation,
+    },
+    { title: t('Sécurité', 'Security'), content: project.security },
+    { title: t('Tests', 'Testing'), content: project.testing },
   ]
 
   const listSections = [
-    { title: 'Objectives', items: project.objectives },
-    { title: 'Challenges', items: project.challenges },
-    { title: 'Troubleshooting', items: project.troubleshooting },
-    { title: 'Results', items: project.results },
-    { title: 'Lessons Learned', items: project.lessonsLearned },
+    { title: t('Objectifs', 'Objectives'), items: project.objectives },
+    { title: t('Défis', 'Challenges'), items: project.challenges },
+    {
+      title: t('Dépannage', 'Troubleshooting'),
+      items: project.troubleshooting,
+    },
+    { title: t('Résultats', 'Results'), items: project.results },
+    {
+      title: t('Leçons apprises', 'Lessons Learned'),
+      items: project.lessonsLearned,
+    },
   ]
 
   return (
     <article className={styles.page}>
-      <a href="/#projects">Back to projects</a>
+      <a href="/#projects">{t('Retour aux projets', 'Back to projects')}</a>
 
       <header className={styles.header}>
-        <p>{project.category} · {project.status}</p>
+        <p>
+          {project.category} · {project.status}
+        </p>
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
       </header>
 
       <section className={styles.section}>
-        <h2>Overview</h2>
+        <h2>{t('Aperçu', 'Overview')}</h2>
         <p>{project.description}</p>
       </section>
 

@@ -1,44 +1,23 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import { Mail, MapPin, Copy } from 'lucide-react'
 import { profile } from '../data/profile'
-import { Mail, MapPin } from 'lucide-react'
+import { useLanguage } from '../language'
 import BrandIcon from '../components/BrandIcon'
 import styles from './Contact.module.css'
 
-function Contact() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
+export default function Contact() {
+  const { t } = useLanguage()
+  const [copy, setCopy] = useState<'ok' | 'error' | null>(null)
   const [draft, setDraft] = useState('')
-  const [error, setError] = useState('')
-
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!name.trim() || !message.trim()) {
-      setError('Please enter your name and a message, not just spaces.')
-      return
+  const [invalid, setInvalid] = useState(false)
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopy('ok')
+    } catch {
+      setCopy('error')
     }
-    if (!profile.email) {
-      setError('Email is currently unavailable. Please use the social links.')
-      return
-    }
-    const subject = 'Portfolio enquiry from ' + name.trim()
-    const body = 'Name: ' + name.trim() + '\nEmail: ' + email.trim() + '\n\n' + message.trim()
-    setDraft('mailto:' + profile.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body))
-    setError('')
   }
-
-  function editDraft() {
-    setDraft('')
-    setError('')
-  }
-
-  const links = [
-  { label: 'Email', url: profile.email ? `mailto:${profile.email}` : '', icon: <Mail size={18} aria-hidden="true" /> },
-  { label: 'GitHub', url: profile.links.github, icon: <BrandIcon brand="github" /> },
-  { label: 'LinkedIn', url: profile.links.linkedin, icon: <BrandIcon brand="linkedin" /> },
-].filter((link) => link.url !== '')
-
   return (
     <section
       id="contact"
@@ -46,58 +25,152 @@ function Contact() {
       aria-labelledby="contact-title"
     >
       <div className={styles.layout}>
-      <div className={styles.info}>
-        <p className={styles.eyebrow}>LET’S TALK</p>
-        <h2 id="contact-title" className={styles.title}>Let’s connect<span>.</span></h2>
-        <p className={styles.description}>Great ideas start with a conversation. Let’s talk about networks, cloud infrastructure or your next software project.</p>
-        <div className={styles.contactItem}>
-          <span className={styles.icon}><MapPin size={22} aria-hidden="true" /></span>
-          <div><h3>Based in</h3><p>Québec, Canada</p></div>
+        <div className={styles.info}>
+          <p className={styles.eyebrow}>CONTACT</p>
+          <h2 id="contact-title" className={styles.title}>
+            {t('Parlons TI', 'Let’s connect')}
+            <span>.</span>
+          </h2>
+          <p className={styles.description}>
+            {t(
+              'Un poste à pourvoir ou une question sur mon parcours ? Écrivez-moi.',
+              'Have an opening or a question about my background? Get in touch.',
+            )}
+          </p>
+          <div className={styles.contactItem}>
+            <span className={styles.icon}>
+              <MapPin aria-hidden />
+            </span>
+            Québec, Canada
+          </div>
+          <div className={styles.contactItem}>
+            <span className={styles.icon}>
+              <Mail aria-hidden />
+            </span>
+            <div>
+              <a href={'mailto:' + profile.email}>{profile.email}</a>
+              <button
+                type="button"
+                className={styles.copy}
+                onClick={copyAddress}
+              >
+                <Copy size={16} aria-hidden />
+                {t('Copier le courriel', 'Copy email')}
+              </button>
+            </div>
+          </div>
+          <p role="status" className={styles.note}>
+            {copy === 'ok'
+              ? t('Adresse copiée.', 'Email copied.')
+              : copy === 'error'
+                ? t(
+                    'Sélectionnez l’adresse pour la copier.',
+                    'Select the address to copy it.',
+                  )
+                : ''}
+          </p>
+          <ul className={styles.links}>
+            {(['linkedin', 'github'] as const).map((brand) => (
+              <li key={brand}>
+                <a href={profile.links[brand]}>
+                  <BrandIcon brand={brand} />
+                  {brand === 'github' ? 'GitHub' : 'LinkedIn'}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className={styles.contactItem}>
-          <span className={styles.icon}><Mail size={22} aria-hidden="true" /></span>
-          <div><h3>Email me</h3><a href={'mailto:' + profile.email}>{profile.email}</a></div>
+        <div className={styles.formWrap}>
+          <span className={styles.decorCircle} aria-hidden />
+          <span className={styles.decorDots} aria-hidden />
+          <form
+            className={styles.form}
+            aria-labelledby="write"
+            onInput={() => {
+              setDraft('')
+              setInvalid(false)
+            }}
+            onSubmit={(event) => {
+              event.preventDefault()
+              const data = new FormData(event.currentTarget)
+              const name = String(data.get('name')).trim(),
+                message = String(data.get('message')).trim()
+              if (!name || !message) {
+                setInvalid(true)
+                return
+              }
+              setDraft(
+                'mailto:' +
+                  profile.email +
+                  '?subject=' +
+                  encodeURIComponent('Portfolio — ' + name) +
+                  '&body=' +
+                  encodeURIComponent(
+                    message + '\r\n\r\n' + name + '\r\n' + data.get('email'),
+                  ),
+              )
+            }}
+          >
+            <h3 id="write">{t('Votre message', 'Your message')}</h3>
+            <p className={styles.note}>
+              {t(
+                'Tous les champs sont requis. Vous enverrez le message depuis votre messagerie.',
+                'All fields are required. Send the draft from your email app.',
+              )}
+            </p>
+            <div className={styles.fields}>
+              <label htmlFor="name">{t('Nom', 'Name')}</label>
+              <input
+                id="name"
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={100}
+              />
+              <label htmlFor="email">{t('Courriel', 'Email')}</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+              />
+              <label htmlFor="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                required
+                maxLength={1500}
+              />
+            </div>
+            {invalid && (
+              <p role="alert" className={styles.error}>
+                {t(
+                  'Vérifiez le nom et le message.',
+                  'Check your name and message.',
+                )}
+              </p>
+            )}
+            <button className={styles.submit} type="submit">
+              <Mail size={18} aria-hidden />
+              {t('Préparer le courriel', 'Prepare email')}
+            </button>
+            <div role="status">
+              {draft && (
+                <a href={draft} className={styles.openEmail}>
+                  {t(
+                    'Ouvrir le brouillon dans ma messagerie',
+                    'Open draft in my email app',
+                  )}{' '}
+                  →
+                </a>
+              )}
+            </div>
+          </form>
         </div>
-        <p className={styles.socialLabel}>Find me online</p>
-        <ul className={styles.links}>
-          {links.filter((link) => link.label !== 'Email').map((link) => (
-            <li key={link.label}><a href={link.url}>{link.icon}{link.label}</a></li>
-          ))}
-        </ul>
-      </div>
-      <div className={styles.formWrap}>
-        <span className={styles.decorCircle} aria-hidden="true" />
-        <span className={styles.decorDots} aria-hidden="true" />
-      <form className={styles.form} onSubmit={prepareEmail} aria-label="Contact Eddy" aria-describedby="contact-form-help">
-        <p className={styles.formEyebrow}>YOUR NEXT IDEA STARTS HERE</p>
-        <h3>Leave me a message</h3>
-        <p id="contact-form-help" className={styles.note}>Fill in your details, then open your email app to send your message. Nothing is sent automatically.</p>
-        <div className={styles.fields}>
-          <label htmlFor="contact-name">Name <span>(required)</span></label>
-          <input id="contact-name" name="name" placeholder="Your name" autoComplete="name" required maxLength={100}
-            value={name} onChange={(event) => { setName(event.target.value); editDraft() }} />
-          <label htmlFor="contact-email">Email <span>(required)</span></label>
-          <input id="contact-email" name="email" placeholder="you@example.com" type="email" autoComplete="email" required maxLength={254}
-            value={email} onChange={(event) => { setEmail(event.target.value); editDraft() }} />
-          <label htmlFor="contact-message">Message <span>(required)</span></label>
-          <textarea id="contact-message" name="message" placeholder="Tell me about your project or opportunity…" rows={5} required maxLength={1500} aria-describedby="message-count"
-            value={message} onChange={(event) => { setMessage(event.target.value); editDraft() }} />
-          <span id="message-count" className={styles.count}>{message.length} / 1500 characters</span>
-        </div>
-        {error && <p role="alert" className={styles.error}>{error}</p>}
-        <button type="submit" className={styles.submit}><Mail size={18} aria-hidden="true" /> Prepare email</button>
-        <div role="status" aria-live="polite">
-          {draft && <div className={styles.draft}>
-            <p>Your draft is ready. Open your email app, review it and send it from there.</p>
-            <a href={draft} className={styles.openEmail}>Open email app →</a>
-          </div>}
-        </div>
-        <p className={styles.note}>No email app configured? Contact me at <a href={'mailto:' + profile.email}>{profile.email}</a>.</p>
-      </form>
-      </div>
       </div>
     </section>
   )
 }
-
-export default Contact
