@@ -96,7 +96,7 @@ try {
       const title = await card.locator('h3').innerText()
       await card.locator('a').click()
       await page.waitForURL('**/projects/' + id + '-placeholder')
-      assert.equal(await page.locator('h1').innerText(), title)
+      await page.getByRole('heading', { name: title, exact: true, level: 1 }).waitFor()
       assert.match(
         await page.locator('article header').innerText(),
         /En préparation/,
