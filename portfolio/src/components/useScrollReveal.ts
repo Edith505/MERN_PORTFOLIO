@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 export function useScrollReveal() {
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (motion.matches || !('IntersectionObserver' in window)) return
+    if (motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return
     const animations = new Set<Animation>()
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

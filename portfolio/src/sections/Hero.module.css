@@ -351,3 +351,19 @@
     font-size: clamp(2.45rem, 9vw, 4rem);
   }
 }
+
+@media (max-width: 32rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .primaryButton {
+    grid-column: 1/-1;
+  }
+  .secondaryButton {
+    padding-inline: 0.4rem;
+  }
+  a[download] {
+    grid-column: 1/-1;
+  }
+}

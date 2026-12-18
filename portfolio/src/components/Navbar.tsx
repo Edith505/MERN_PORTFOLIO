@@ -44,6 +44,7 @@ function Navbar() {
 
   useEffect(() => {
     if (pathname !== '/') return
+    if (!('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

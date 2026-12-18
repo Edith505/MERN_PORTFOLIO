@@ -8,6 +8,7 @@ import styles from './Contact.module.css'
 export default function Contact() {
   const { t } = useLanguage()
   const [copy, setCopy] = useState<'ok' | 'error' | null>(null)
+  const [length, setLength] = useState(0)
   const [draft, setDraft] = useState('')
   const [invalid, setInvalid] = useState(false)
   async function copyAddress() {
@@ -141,9 +142,14 @@ export default function Contact() {
                 id="message"
                 name="message"
                 rows={4}
+                aria-describedby="message-count"
+                onChange={(event) => setLength(event.target.value.length)}
                 required
                 maxLength={1500}
               />
+              <span id="message-count" className={styles.count}>
+                {length} / 1500 {t('caractères', 'characters')}
+              </span>
             </div>
             {invalid && (
               <p role="alert" className={styles.error}>

@@ -61,11 +61,11 @@ function Projects() {
         <div
           className={styles.filters}
           role="group"
-          aria-label="Filter projects by category"
+          aria-label={t('Filtrer par catégorie', 'Filter projects by category')}
         >
           {categories.map((item) => (
             <button
-              key={item === 'All' ? t('Tous', 'All') : item}
+              key={item}
               type="button"
               aria-pressed={category === item}
               onClick={() => {
@@ -73,7 +73,7 @@ function Projects() {
                 resetPosition()
               }}
             >
-              {item}
+              {item === 'All' ? t('Tous', 'All') : item}
             </button>
           ))}
         </div>
@@ -109,7 +109,7 @@ function Projects() {
       <div className={styles.controls} hidden={resultCount === 0}>
         <button
           type="button"
-          aria-label="Previous projects"
+          aria-label={t('Projets précédents', 'Previous projects')}
           aria-controls="project-list"
           onClick={() => scrollProjects(-1)}
         >
@@ -117,7 +117,7 @@ function Projects() {
         </button>
         <button
           type="button"
-          aria-label="Next projects"
+          aria-label={t('Projets suivants', 'Next projects')}
           aria-controls="project-list"
           onClick={() => scrollProjects(1)}
         >
@@ -130,7 +130,7 @@ function Projects() {
         id="project-list"
         className={styles.track}
         role="region"
-        aria-label="Project list"
+        aria-label={t('Liste des projets', 'Project list')}
 
         tabIndex={0}
       >
@@ -168,7 +168,7 @@ function Projects() {
               <Link
                 className={styles.projectLink}
                 to={`/projects/${encodeURIComponent(project.slug)}`}
-                aria-label={`View project: ${project.title}`}
+                aria-label={`${t('Voir le projet', 'View project')} · ${project.title}`}
               >
                 {t('Voir le projet', 'View project')}{' '}
                 <ArrowRight size={18} aria-hidden="true" />

@@ -12,6 +12,28 @@ function App() {
   const [lang, setLang] = useState(preferredLanguage)
   useEffect(() => {
     document.documentElement.lang = lang + '-CA'
+    const title =
+      lang === 'fr'
+        ? 'Eddy Manoa Randrianarison | Réseaux, systèmes et soutien TI'
+        : 'Eddy Manoa Randrianarison | Networking, systems and IT support'
+    const description =
+      lang === 'fr'
+        ? 'Étudiant en gestion de réseaux au Cégep Limoilou, formé en génie logiciel. Expérience en dépannage, maintenance informatique et administration Web.'
+        : 'Network management student at Cégep Limoilou with a software engineering background and experience in troubleshooting, maintenance and website administration.'
+    document.title = title
+    document
+      .querySelectorAll<HTMLMetaElement>(
+        'meta[property="og:title"],meta[name="twitter:title"]',
+      )
+      .forEach((m) => (m.content = title))
+    document
+      .querySelectorAll<HTMLMetaElement>(
+        'meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]',
+      )
+      .forEach((m) => (m.content = description))
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:locale"]')
+      ?.setAttribute('content', lang + '_CA')
     try {
       localStorage.setItem('language', lang)
     } catch {
