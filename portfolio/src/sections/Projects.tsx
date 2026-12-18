@@ -63,8 +63,8 @@ function Projects() {
       {projects.some((p) => p.status === 'In Preparation') && (
         <p className={styles.introduction}>
           {t(
-            'Voici les projets que je prépare. Les images illustrent les sujets abordés.',
-            'These are the projects I’m planning. The images illustrate each topic.',
+            'Chaque fiche présente le sujet du projet et les technologies que je compte utiliser.',
+            'Each project outline describes what I plan to work on and which tools I’ll use.',
           )}
         </p>
       )}

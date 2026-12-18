@@ -14,6 +14,16 @@ try {
   await page.goto(origin)
   page.setDefaultTimeout(4500)
   await page.locator('#home').waitFor()
+  const monogram = page.locator('nav a[href="/#home"] img')
+  await monogram.evaluate((image) => image.decode())
+  assert.equal(
+    await monogram.getAttribute('src'),
+    await page.locator('link[rel="icon"]').getAttribute('href'),
+  )
+  await monogram.hover()
+  assert.equal(await monogram.evaluate((image) => getComputedStyle(image).transform), 'none')
+  await page.evaluate(() => document.fonts.ready)
+  assert(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Manrope' && font.status === 'loaded')))
   const cv = page.locator('#home a[download]')
   if (await cv.count()) {
     const response = await page.request.get(
@@ -136,7 +146,10 @@ try {
   await page
     .getByRole('heading', { name: 'Cisco Enterprise Network' })
     .waitFor()
-  await page.getByText('Back to projects').click()
+  await page.getByRole('link', { name: 'M Eddy, home' }).press('Enter')
+  await page.locator('#home').waitFor()
+  await page.locator('nav a[href="/#projects"]').click()
+  await page.waitForURL('**/#projects')
   await page.locator('#name').fill('Test')
   await page.locator('#email').fill('invalid')
   assert.equal(

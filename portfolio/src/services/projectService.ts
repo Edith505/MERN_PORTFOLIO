@@ -24,8 +24,8 @@ export function getProjects(lang: Language = 'en'): readonly Project[] {
     featured: false,
     description:
       lang === 'fr'
-        ? 'Ce projet est en préparation. Le visuel est une illustration. Je publierai les détails techniques et les résultats une fois les essais terminés.'
-        : 'This project is in preparation. The image is illustrative. I’ll share the technical details and results after testing.',
+        ? 'Cette fiche décrit mon objectif. L’image illustre le sujet du projet.'
+        : 'This outline describes my goal for the project. The image is for illustration only.',
   }))
 }
 
