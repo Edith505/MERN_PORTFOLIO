@@ -22,7 +22,7 @@ export default function Hero() {
           {t('Gestion de réseaux', 'Network management')} · Québec
         </p>
         <h1 id="home-title" className={styles.title}>
-          {t('Bonjour, je suis', 'Hi, I’m')} <span>Eddy.</span>
+          {t('Bonjour, je\u00a0suis', 'Hi, I’m')} <span>Eddy.</span>
         </h1>
         <p className={styles.positioning}>
           {t('Réseaux', 'Networks')} <span>·</span> {t('Systèmes', 'Systems')}{' '}
