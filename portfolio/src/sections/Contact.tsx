@@ -119,6 +119,11 @@ export default function Contact() {
                 'Fill in all three fields, then open the draft in your email app to send it.',
               )}
             </p>
+            <p className={styles.note}>
+              <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                {t('Confidentialité (nouvel onglet)', 'Privacy (new tab)')}
+              </a>
+            </p>
             <div className={styles.fields}>
               <label htmlFor="name">{t('Nom', 'Name')}</label>
               <input
