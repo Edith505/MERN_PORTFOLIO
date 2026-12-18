@@ -18,8 +18,8 @@ function App() {
         : 'Eddy Manoa Randrianarison | Networking, systems and IT support'
     const description =
       lang === 'fr'
-        ? 'Étudiant en gestion de réseaux au Cégep Limoilou, formé en génie logiciel. Expérience en dépannage, maintenance informatique et administration Web.'
-        : 'Network management student at Cégep Limoilou with a software engineering background and experience in troubleshooting, maintenance and website administration.'
+        ? 'J’étudie la gestion de réseaux au Cégep Limoilou. Mon parcours comprend une formation en génie logiciel et une expérience en dépannage et en administration Web.'
+        : 'I study network management at Cégep Limoilou. My background includes software engineering, computer maintenance and website administration.'
     document.title = title
     document
       .querySelectorAll<HTMLMetaElement>(

@@ -19,14 +19,14 @@ export default function About() {
       <div className={styles.text}>
         <p>
           {t(
-            'Au cybercafé, je devais déterminer si une panne venait du poste ou du réseau. En administration Web, je travaillais aussi sur le code et les données. Ces deux perspectives guident ma façon de dépanner.',
-            'At the internet café, I had to determine whether a problem came from a computer or the network. As a website administrator, I also worked with code and data. Both perspectives shape how I troubleshoot.',
+            'Au cybercafé, je m’occupais des ordinateurs et du réseau. Pour le dépannage, je commence par une question simple : le problème touche-t-il un seul poste ou plusieurs utilisateurs ?',
+            'At the internet café, I looked after both the computers and the network. When troubleshooting, I start with a simple question: is the issue affecting one computer or several users?',
           )}
         </p>
         <p>
           {t(
-            'Aujourd’hui, au Cégep Limoilou, j’approfondis le routage et l’administration de systèmes. J’aime isoler la cause d’un problème, tester la solution et l’expliquer à la personne concernée.',
-            'At Cégep Limoilou, I’m building on that experience through routing and systems administration. I enjoy isolating a problem, testing the fix and explaining it to the person affected.',
+            'Au cégep, j’approfondis le routage et l’administration de Windows Server. Ma formation en programmation m’aide à comprendre comment les applications utilisent les services du réseau.',
+            'My current coursework covers routing and Windows Server administration. My programming background helps me understand how applications use network services.',
           )}
         </p>
         <p>

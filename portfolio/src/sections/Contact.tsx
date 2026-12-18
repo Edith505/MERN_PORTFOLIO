@@ -56,7 +56,7 @@ export default function Contact() {
                 onClick={copyAddress}
               >
                 <Copy size={16} aria-hidden />
-                {t('Copier le courriel', 'Copy email')}
+                {t('Copier l’adresse', 'Copy email')}
               </button>
             </div>
           </div>
@@ -104,7 +104,7 @@ export default function Contact() {
                 'mailto:' +
                   profile.email +
                   '?subject=' +
-                  encodeURIComponent('Portfolio — ' + name) +
+                  encodeURIComponent('Portfolio : ' + name) +
                   '&body=' +
                   encodeURIComponent(
                     message + '\r\n\r\n' + name + '\r\n' + data.get('email'),
@@ -115,8 +115,8 @@ export default function Contact() {
             <h3 id="write">{t('Votre message', 'Your message')}</h3>
             <p className={styles.note}>
               {t(
-                'Tous les champs sont requis. Vous enverrez le message depuis votre messagerie.',
-                'All fields are required. Send the draft from your email app.',
+                'Remplissez les trois champs, puis ouvrez le brouillon dans votre messagerie pour l’envoyer.',
+                'Fill in all three fields, then open the draft in your email app to send it.',
               )}
             </p>
             <div className={styles.fields}>

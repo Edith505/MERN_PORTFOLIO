@@ -59,11 +59,11 @@ export const skills = [
     extra: { fr: 'Pare-feu', en: 'Firewalls' },
   },
   {
-    fr: 'Virtualisation et nuage',
+    fr: 'Virtualisation et infonuagique',
     en: 'Virtualization & cloud',
     description: {
-      fr: 'Travailler avec des machines virtuelles, des conteneurs et des plateformes infonuagiques.',
-      en: 'Work with virtual machines, containers and cloud platforms.',
+      fr: 'Machines virtuelles, conteneurs et services infonuagiques.',
+      en: 'Virtual machines, containers and cloud services.',
     },
     items: [
       'Hyper-V',
@@ -109,12 +109,12 @@ export const jobs = [
     fr: 'Responsable de cybercafé',
     en: 'Internet café manager',
     summary: {
-      fr: 'Maintenance du matériel et dépannage du réseau informatique.',
-      en: 'Computer maintenance and network troubleshooting.',
+      fr: 'J’entretenais les ordinateurs et dépannais le réseau du cybercafé.',
+      en: 'I maintained the computers and troubleshot network issues at the café.',
     },
     detail: {
-      fr: 'Je résolvais les problèmes techniques au quotidien et supervisais les stocks, la saisie de données et les services de photocopie.',
-      en: 'I resolved day-to-day technical issues and oversaw inventory, data entry and copying services.',
+      fr: 'Je supervisais aussi les stocks, la saisie de données et les services de photocopie.',
+      en: 'I also oversaw inventory, data entry and copying services.',
     },
   },
   {
@@ -123,8 +123,8 @@ export const jobs = [
     fr: 'Créateur et administrateur de site Web',
     en: 'Website developer and administrator',
     summary: {
-      fr: 'Conception et maintenance du site, optimisation des performances et de l’accessibilité.',
-      en: 'Website design, maintenance, performance and accessibility improvements.',
+      fr: 'J’ai conçu et entretenu le site en portant une attention particulière à sa rapidité et à son accessibilité.',
+      en: 'I built and maintained the website, working on page speed and accessibility.',
     },
     detail: {
       fr: 'Je mettais à jour les contenus et gérais les échanges avec les clients sur le site. J’utilisais HTML, CSS, JavaScript, PHP et MySQL.',
@@ -137,12 +137,12 @@ export const jobs = [
     fr: 'Commis de service',
     en: 'Service clerk',
     summary: {
-      fr: 'Entretien des espaces de vente et soutien à l’équipe du magasin.',
-      en: 'Store upkeep and day-to-day team support.',
+      fr: 'Je participe à l’entretien du magasin.',
+      en: 'I help keep the store clean and organized.',
     },
     detail: {
-      fr: 'Je rassemble et range les paniers, entretiens les espaces communs et réapprovisionne certaines tablettes selon les besoins de l’équipe.',
-      en: 'I collect and store shopping carts, maintain shared spaces and restock shelves as needed.',
+      fr: 'Je range les paniers et je réapprovisionne les tablettes selon les besoins de l’équipe.',
+      en: 'I collect shopping carts and restock shelves as needed.',
     },
   },
   {
@@ -151,8 +151,8 @@ export const jobs = [
     fr: 'Commis',
     en: 'Store clerk',
     summary: {
-      fr: 'Accueil et conseil auprès de la clientèle étudiante.',
-      en: 'Customer service and guidance for students.',
+      fr: 'J’accueillais les étudiants et les conseillais sur les produits.',
+      en: 'I helped students find the products they needed.',
     },
     detail: {
       fr: 'Je traitais les transactions, étiquetais et réapprovisionnais les produits et travaillais en équipe durant les périodes de forte affluence.',
@@ -163,26 +163,26 @@ export const jobs = [
 
 export const studies = [
   {
-    fr: 'DEC en Techniques de l’informatique — Gestion de réseaux',
-    en: 'Diploma of College Studies in Computer Science — Network Management',
+    fr: 'DEC en Techniques de l’informatique, Gestion de réseaux',
+    en: 'Diploma of College Studies in Computer Science, Network Management',
     org: 'Cégep Limoilou · Québec',
     period: '2024 –',
   },
   {
-    fr: 'Licence en informatique et télécommunication — Génie logiciel',
-    en: 'Licence in Computer Science and Telecommunications — Software Engineering',
+    fr: 'Licence en informatique et télécommunication, Génie logiciel',
+    en: 'Licence in Computer Science and Telecommunications, Software Engineering',
     org: 'Université e-media · Madagascar',
     period: '2020 – 2022',
   },
   {
     fr: 'Baccalauréat littéraire',
-    en: 'Secondary school baccalaureate — Literature',
+    en: 'Secondary school baccalaureate, Literature',
     org: 'Lycée privé LYPARS · Madagascar',
     period: '2013',
   },
   {
     fr: 'Baccalauréat scientifique',
-    en: 'Secondary school baccalaureate — Science',
+    en: 'Secondary school baccalaureate, Science',
     org: 'École Le Petit Nid · Madagascar',
     period: '2011',
   },

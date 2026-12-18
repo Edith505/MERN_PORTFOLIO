@@ -30,8 +30,8 @@ export default function Hero() {
         </p>
         <p className={styles.description}>
           {t(
-            'Formé en génie logiciel, j’étudie la gestion de réseaux au Cégep Limoilou. Je souhaite mettre mon expérience en dépannage et en maintenance au service d’une équipe TI au Québec.',
-            'With a background in software engineering, I’m studying network management at Cégep Limoilou. I’m looking to bring my troubleshooting and maintenance experience to an IT team in Québec.',
+            'Après une formation en génie logiciel, j’étudie maintenant la gestion de réseaux au Cégep Limoilou. J’ai travaillé en maintenance informatique et en administration de sites Web.',
+            'I studied software engineering and now focus on network management at Cégep Limoilou. My work experience includes computer maintenance and website administration.',
           )}
         </p>
         <div className={styles.actions}>
@@ -60,8 +60,8 @@ export default function Hero() {
         </div>
         <p className={styles.signature}>
           {t(
-            'Postes ciblés : soutien N1/N2, technique réseau et administration de systèmes junior.',
-            'Target roles: L1/L2 support, network technician and junior systems administration.',
+            'Je cherche un poste au Québec en soutien TI de niveau 1 ou 2, en réseautique ou en administration de systèmes junior.',
+            'I’m looking for a role in Québec in L1 or L2 support, network operations or junior systems administration.',
           )}
         </p>
       </div>
