@@ -87,7 +87,7 @@ function Navbar() {
         <a
           className={styles.brand}
           href="/#home"
-          aria-label={t('Eddy — Accueil', 'Eddy — Home')}
+          aria-label={t('M Eddy, accueil', 'M Eddy, home')}
           onClick={closeMenu}
         >
           <svg
@@ -97,7 +97,7 @@ function Navbar() {
             focusable="false"
           >
             <path
-              d="M7 3h23l-3 7H12l-2 5h15l-3 6H8l-2 5h19l-3 7H0L7 3Z"
+              d="M0 33 4 3h7l5.5 14L25 3h7l-4 30h-7l2.2-16-8 12-5.7-12L7 33Z"
               fill="currentColor"
             />
           </svg>
