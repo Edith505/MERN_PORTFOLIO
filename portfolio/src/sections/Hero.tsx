@@ -31,7 +31,7 @@ export default function Hero() {
         <p className={styles.description}>
           {t(
             'J’étudie la gestion de réseaux au Cégep Limoilou. J’ai une formation en génie logiciel et de l’expérience en dépannage informatique et en administration Web.',
-            'I’m studying network management at Cégep Limoilou. I studied software engineering and have worked in computer maintenance and website administration.',
+            'I study network management at Cégep Limoilou. My background is in software engineering, computer repair and website administration.',
           )}
         </p>
         <div className={styles.actions}>

@@ -32,13 +32,13 @@
   background: var(--color-primary);
 }
 .title {
-  font-size: clamp(3rem, 5.1vw, 4.5rem);
-  font-weight: 560;
-  line-height: 1.14;
-  letter-spacing: -0.043em;
+  font-size: clamp(3rem, 5vw, 4.35rem);
+  font-weight: 490;
+  line-height: 1.16;
+  letter-spacing: -0.036em;
 }
 .title span {
-  font-weight: 640;
+  font-weight: 600;
   color: var(--color-primary);
   white-space: nowrap;
 }
